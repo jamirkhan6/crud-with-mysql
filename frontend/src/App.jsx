@@ -1,10 +1,18 @@
 import './App.css'
+import {BrowserRouter, Routes, Route} from 'react-router-dom'
+import Students from './components/students'
+import CreateStudent from './components/createStudent'
 
 function App() {
 
   return (
     <>
-      <h1>jamir khan</h1>
+      <BrowserRouter>
+        <Routes>
+          <Route path='/' element={<Students />}></Route>
+          <Route path='/create' element={<CreateStudent />}></Route>
+        </Routes>
+      </BrowserRouter>
     </>
   )
 }
