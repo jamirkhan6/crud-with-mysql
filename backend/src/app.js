@@ -26,6 +26,29 @@ app.get("/", (req, res) => {
 })
 
 
+app.post("/create", (req, res) => {
+    const sql = "INSERT INTO student SET ?";
+    const values = {
+        Name : req.body.name,
+        Email : req.body.email
+    }
+    db.query(sql, [values], (err, data) => {
+        if(err) return res.json("Error");
+        return res.json(data)
+    })
+})
+
+app.post("/update/:id", (req, res) => {
+    const sql = "";
+    const values = {
+        Name : req.body.name,
+        Email : req.body.name
+    }
+    db.query(sql, [values], (err, data) => {
+        if(err) return res.json("update error")
+        return res.json(data)
+    })
+})
 
 
 

@@ -8,14 +8,14 @@ const CreateStudent = () => {
     email: "",
   });
 
-  const Navigate = useNavigate();
-
+  
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
   };
+  const Navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -24,7 +24,7 @@ const CreateStudent = () => {
       .post("http://localhost:3000/create", formData)
       .then((res) => {
         console.log(res.data);
-        alert("Student Added Successfully ✅");
+        alert("Student Added Successfully");
         setFormData({ name: "", email: "" });
         Navigate("/")
       })

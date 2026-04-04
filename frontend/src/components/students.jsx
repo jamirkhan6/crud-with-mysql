@@ -47,8 +47,8 @@ const Students = () => {
                     <td className="p-3">{student.Name}</td>
                     <td className="p-3">{student.Email}</td>
                     <td>
-                      <button>update</button>
-                      <button>delete</button>
+                      <Link to={`update/${date.id}`}>update</Link>
+                      <Link to={`delete/${data.id}`}>delete</Link>
                     </td>
                   </tr>
                 ))

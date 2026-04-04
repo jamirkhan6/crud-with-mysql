@@ -11,6 +11,8 @@ function App() {
         <Routes>
           <Route path='/' element={<Students />}></Route>
           <Route path='/create' element={<CreateStudent />}></Route>
+          <Route path='/update/:id' element={}></Route>
+          {/* <Route path='/delete/:id' element={}></Route> */}
         </Routes>
       </BrowserRouter>
     </>
