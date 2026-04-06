@@ -41,14 +41,14 @@ const Students = () => {
               {students.length > 0 ? (
                 students.map((student, index) => (
                   <tr
-                    key={index}
+                    key={student.id}
                     className="border-b hover:bg-gray-50 transition"
                   >
                     <td className="p-3">{student.Name}</td>
                     <td className="p-3">{student.Email}</td>
                     <td>
-                      <Link to={`update/${date.id}`}>update</Link>
-                      <Link to={`delete/${data.id}`}>delete</Link>
+                      <Link to={`/update/${student.ID}`}>update</Link>
+                      <Link to={`/delete/${student.ID}`}>delete</Link>
                     </td>
                   </tr>
                 ))

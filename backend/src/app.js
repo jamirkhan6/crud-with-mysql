@@ -38,17 +38,16 @@ app.post("/create", (req, res) => {
     })
 })
 
-app.post("/update/:id", (req, res) => {
-    const sql = "";
-    const values = {
-        Name : req.body.name,
-        Email : req.body.name
-    }
-    db.query(sql, [values], (err, data) => {
-        if(err) return res.json("update error")
-        return res.json(data)
-    })
-})
+app.put("/update/:id", (req, res) => {
+  const sql = "UPDATE student SET Name = ?, Email = ? WHERE id = ?";
+
+  const values = [req.body.name, req.body.email, req.params.id];
+
+  db.query(sql, values, (err, data) => {
+    if (err) return res.json("update error");
+    return res.json(data);
+  });
+});
 
 
 

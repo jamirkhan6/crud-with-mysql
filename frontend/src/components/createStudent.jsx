@@ -15,7 +15,7 @@ const CreateStudent = () => {
       [e.target.name]: e.target.value,
     });
   };
-  const Navigate = useNavigate();
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -26,7 +26,7 @@ const CreateStudent = () => {
         console.log(res.data);
         alert("Student Added Successfully");
         setFormData({ name: "", email: "" });
-        Navigate("/")
+        navigate("/")
       })
       .catch((err) => console.log(err));
   };
