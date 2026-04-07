@@ -15,6 +15,11 @@ const Students = () => {
       .catch((err) => console.log(err));
   }, []);
 
+  const handleDelete = async (id) => {
+    await axios.delete(`http://localhost:3000/students/${id}`);
+    setStudents(students.filter((s) => s.ID !== id));
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-100 to-purple-200 flex justify-center items-center p-6">
       <div className="w-full max-w-2xl bg-white shadow-xl rounded-2xl p-6">
@@ -41,14 +46,14 @@ const Students = () => {
               {students.length > 0 ? (
                 students.map((student, index) => (
                   <tr
-                    key={student.id}
+                    key={student.ID}
                     className="border-b hover:bg-gray-50 transition"
                   >
                     <td className="p-3">{student.Name}</td>
                     <td className="p-3">{student.Email}</td>
                     <td>
-                      <Link to={`/update/${student.ID}`}>update</Link>
-                      <Link to={`/delete/${student.ID}`}>delete</Link>
+                      <Link to={`/update/${student.ID}`} className="p-2 bg-green-800 rounded-sm text-white">update</Link>
+                      <button onClick={() => handleDelete(student.ID)} className="ml-2 p-2 bg-red-600 rounded-sm text-white">delete</button>
                     </td>
                   </tr>
                 ))

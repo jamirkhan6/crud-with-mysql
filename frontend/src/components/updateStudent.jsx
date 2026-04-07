@@ -26,7 +26,6 @@ const UpdateStudent = () => {
       axios
         .put(`http://localhost:3000/update/${id}`, update)
         .then((res) => {
-          console.log("updated id:" + res.data.id);
           setUpdate({ name: "", email: "" });
           navigate("/");
         })

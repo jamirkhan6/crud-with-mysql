@@ -39,11 +39,23 @@ app.post("/create", (req, res) => {
 })
 
 app.put("/update/:id", (req, res) => {
-  const sql = "UPDATE student SET Name = ?, Email = ? WHERE id = ?";
+  const sql = "UPDATE student SET Name = ?, Email = ? WHERE ID = ?";
 
   const values = [req.body.name, req.body.email, req.params.id];
 
   db.query(sql, values, (err, data) => {
+    if (err) return res.json("update error");
+    return res.json(data);
+  });
+});
+
+
+app.delete("/students/:id", (req, res) => {
+  const sql = "DELETE FROM student WHERE ID = ?";
+    const id = req.params.id
+
+
+  db.query(sql,[id], (err, data) => {
     if (err) return res.json("update error");
     return res.json(data);
   });
